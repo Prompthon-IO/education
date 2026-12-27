@@ -12,7 +12,7 @@ import origins from "./data/proteins/origins.json";
 const han = /\p{Script=Han}/u;
 afterEach(() => vi.unstubAllGlobals());
 describe("Chemistry Lab language and source images", () => {
-  it("translates every Chinese teaching string and all 20 protein descriptions", () => {
+  it("translates every Chinese teaching string and all catalog protein descriptions", () => {
     for (const file of [
       "ChemistryLab.tsx",
       "ProteinExplorer.tsx",

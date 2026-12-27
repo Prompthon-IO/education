@@ -198,5 +198,25 @@
     "license": "CC BY 3.0",
     "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
     "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/3/39/Blausen_0761_RedBloodCells.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
+  },
+  "3IG9": {
+    "src": "/protein-origins/bacteriophage-t4.jpg",
+    "caption": "相关 T4 噬菌体显微图（非 RB69）：显示同类噬菌体的总体形态",
+    "captionEn": "Micrograph of related T4 phage (not RB69): illustrates the general morphology of related bacteriophages",
+    "source": "https://commons.wikimedia.org/wiki/File:Bacteriophage.jpg",
+    "author": "AFADadcADSasd",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/e/eb/Bacteriophage.jpg"
+  },
+  "1G1C": {
+    "src": "/protein-origins/skeletal-muscle.jpg",
+    "caption": "骨骼肌显微图：肌联蛋白是肌肉纤维中的弹性结构蛋白",
+    "captionEn": "Skeletal muscle micrograph: titin is an elastic structural protein in muscle fibers",
+    "source": "https://commons.wikimedia.org/wiki/File:Skeletal_muscle_-_FNA_2a-_very_high_mag.jpg",
+    "author": "Nephron",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/c/ca/Skeletal_muscle_-_FNA_2a-_very_high_mag.jpg"
   }
 }
