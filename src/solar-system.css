@@ -1,0 +1,90 @@
+.solar-date-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 13px; border: 1px solid var(--border); border-radius: 9px; background: var(--card); flex-wrap: wrap; }
+.solar-date-bar > div, .solar-date-bar form { display: flex; align-items: center; gap: 10px; }
+.solar-date-bar label { font-size: 9px; color: #8b8180; }
+.solar-date-bar input { border: 1px solid #e5ddd2; background: #fffaf3; color: #606a75; border-radius: 5px; padding: 5px 7px; font-size: 10px; max-width: 185px; }
+.solar-date-bar button { font-size: 10px; height: 29px; padding: 0 9px; }
+.solar-source-badge { display: flex; align-items: center; gap: 6px; font-size: 8px; font-weight: 700; letter-spacing: .8px; color: #6d8276; }
+.solar-source-badge i { background: #78a58a; width: 5px; height: 5px; border-radius: 50%; }
+.solar-epoch { font-size: 10px; color: #85828a; font-variant-numeric: tabular-nums; }
+.solar-stage-footer { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 11px 14px; border-top: 1px solid #284058; background: #101f30; color: #728ea6; font-size: 9px; }
+.solar-stage-footer > span { display: flex; align-items: center; gap: 6px; }
+.solar-trace-key { width: 15px; height: 1px; background: #78a5c3; }
+.solar-scene { user-select: none; }
+.solar-planet-marker { cursor: pointer; outline: none; }
+.solar-planet-marker:focus-visible > circle:first-child { stroke: #ffdb9d; stroke-dasharray: 3 3; }
+.solar-selection-title { display: flex; gap: 10px; align-items: center; padding: 2px 0 15px; }
+.solar-selection-title > span:first-child { width: 30px; height: 30px; border-radius: 50%; box-shadow: inset -7px -4px 10px #17202d33; }
+.solar-selection-title h2 { font-size: 18px; font-weight: 650; margin: 0; color: #485865; letter-spacing: -.5px; }
+.solar-selection-title p { margin: 2px 0 0; color: #8f8790; font-size: 9px; }
+.solar-planet-number { margin-left: auto; font-size: 26px; color: #e0d7ca; font-weight: 350; }
+.solar-planet-list { display: flex; flex-direction: column; gap: 3px; margin-bottom: 18px; }
+.solar-planet-list button { display: flex; align-items: center; gap: 8px; padding: 9px 10px; border-radius: 6px; color: #777d85; border: 1px solid transparent; font-size: 11px; text-align: left; }
+.solar-planet-list button:hover { background: #f7f1e9; }
+.solar-planet-list button[aria-pressed=true] { background: #fff1e5; border-color: #f1d0b6; color: #b86734; }
+.solar-planet-list i { width: 7px; height: 7px; border-radius: 50%; }
+.solar-planet-list b { font-size: 10px; font-weight: 450; margin-left: auto; font-variant-numeric: tabular-nums; }
+.solar-section { padding: 15px 0; border-top: 1px solid #e9e1d6; display: flex; flex-direction: column; gap: 10px; }
+.solar-section h3 { color: #9c8f82; letter-spacing: 1.2px; font-size: 8px; margin: 0; font-weight: 650; }
+.solar-section p { font-size: 10px; color: #8e8790; line-height: 1.7; margin: 0; }
+.solar-section .science-check { font-size: 10px; color: #787780; }
+.solar-formula { padding: 8px; border-radius: 5px; background: #f3eee6; color: #8c7864; font-size: 10px; font-family: monospace; }
+.solar-coordinates { display: flex; flex-direction: column; gap: 7px; }
+.solar-coordinates > span { display: flex; justify-content: space-between; font-size: 10px; color: #a19283; }
+.solar-coordinates b { color: #6c7a85; font-family: monospace; font-weight: 500; }
+.solar-provenance { background: #f4f1ea; border: 1px solid #e7e0d6; padding: 12px; border-radius: 7px; margin: 6px 0; }
+.solar-provenance > span { display: block; color: #9b958a; font-size: 8px; letter-spacing: 1px; }
+.solar-provenance b { display: block; font-size: 11px; color: #657d7a; font-weight: 600; margin: 5px 0; }
+.solar-provenance p { font-size: 9px; color: #8c8d8e; line-height: 1.7; margin: 6px 0; }
+.solar-provenance a { display: flex; align-items: center; gap: 5px; font-size: 9px; color: #9d7958; margin-top: 10px; }
+.solar-loading { position: absolute; left: 50%; top: 46%; transform: translate(-50%,-50%); display: flex; align-items: center; flex-direction: column; gap: 10px; border: 1px solid #385169; border-radius: 10px; padding: 20px 30px; background: #132638f5; color: #9fb9cd; font-size: 10px; white-space: nowrap; box-shadow: 0 8px 35px #06101b66; }
+.solar-loading b { color: #d5e2eb; font-weight: 550; }
+.solar-loading small { white-space: normal; max-width: 230px; text-align: center; font-size: 9px; }
+.solar-loading.has-snapshot { top: 14px; left: auto; right: 14px; transform: none; padding: 12px; gap: 6px; }
+.solar-spinner { animation: solar-spin 1.5s linear infinite; }
+@keyframes solar-spin { to { transform: rotate(360deg); } }
+.solar-error { display: flex; align-items: center; gap: 15px; justify-content: space-between; font-size: 10px; line-height: 1.6; padding: 9px 12px; border: 1px solid #ebc9ac; border-radius: 7px; background: #fff1e3; color: #a4734c; }
+.solar-error button { text-decoration: underline; flex-shrink: 0; }
+.solar-error button:disabled { opacity: .4; }
+.solar-frame-type { color: #928571; font-size: 8px; border: 1px solid #e6ddcf; padding: 3px 5px; border-radius: 4px; }
+.solar-three-scene, .solar-three-host, .solar-three-label-layer { position: absolute; inset: 0; }
+.solar-three-scene { background: #0b1726; overflow: hidden; }
+.solar-three-host canvas { touch-action: none; cursor: grab; outline-offset: -3px; }
+.solar-three-host canvas:active { cursor: grabbing; }
+.solar-three-label-layer { pointer-events: none; overflow: hidden; }
+.solar-three-planet-label, .solar-three-reference { position: absolute; top: 0; left: 0; white-space: nowrap; line-height: 17px; font-size: 10px; color: #9db5c9; text-shadow: 0 1px 3px #06101b, 0 0 4px #06101b; }
+.solar-three-planet-label { pointer-events: auto; padding: 0 3px; border-radius: 3px; cursor: pointer; }
+.solar-three-planet-label.is-selected { color: #e1eef7; font-weight: 650; }
+.solar-three-planet-label:hover, .solar-three-planet-label:focus-visible { background: #284256; color: white; outline: 1px solid #668a9e; }
+.solar-three-reference { font-size: 8px; opacity: .6; padding-left: 5px; }
+.solar-three-sun-label { color: #e8bc71; opacity: 1; }
+.solar-three-heading { position: absolute; top: 20px; left: 22px; pointer-events: none; color: #c6d6e4; }
+.solar-three-heading b { font-size: 10px; letter-spacing: 1.6px; font-weight: 650; }
+.solar-three-heading b span { letter-spacing: 0; color: #a8d5d4; border: 1px solid #527983; background: #213a49; border-radius: 4px; padding: 2px 5px; margin-left: 5px; font-size: 9px; }
+.solar-three-heading p { color: #7895ae; font-size: 10px; margin: 7px 0 0; }
+.solar-three-caption { pointer-events: none; position: absolute; bottom: 17px; left: 22px; display: flex; flex-direction: column; gap: 5px; font-size: 9px; color: #839fb4; }
+.solar-three-caption small { font-size: 8px; color: #58768d; }
+.solar-camera-tools { position: absolute; bottom: 13px; right: 15px; display: flex; flex-direction: column; align-items: end; gap: 7px; }
+.solar-camera-tools > div { display: flex; gap: 2px; padding: 3px; border-radius: 7px; border: 1px solid #405c7166; background: #162b3be8; }
+.solar-camera-tools button { padding: 5px 7px; font-size: 9px; color: #a5c3d5; border-radius: 4px; }
+.solar-camera-tools button:hover { background: #304b60; color: white; }
+.solar-camera-tools output { color: #6f8fa6; font-size: 8px; font-variant-numeric: tabular-nums; }
+.solar-history-player { border-top: 1px solid var(--border); background: #fffaf3; padding: 10px 13px; }
+.solar-history-transport { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.solar-history-transport > div { display: flex; gap: 4px; }
+.solar-history-transport > b { font-size: 8px; letter-spacing: 1px; font-weight: 650; color: #9a8574; margin-right: auto; }
+.solar-history-transport > b span { display: block; font-size: 8px; letter-spacing: 0; font-weight: 400; margin-top: 4px; color: #9f9890; }
+.solar-history-transport label { display: flex; gap: 5px; align-items: center; font-size: 9px; color: #928a81; }
+.solar-history-transport select { padding: 4px; background: #f7f0e7; border: 1px solid #e7ddcf; border-radius: 5px; font-size: 10px; }
+.solar-history-player > input { width: 100%; accent-color: #ff5a00; height: 17px; display: block; margin: 8px 0 2px; }
+.solar-history-times { display: flex; justify-content: space-between; gap: 10px; font-size: 8px; color: #8e8a83; font-variant-numeric: tabular-nums; }
+.solar-history-options { display: flex; gap: 12px; align-items: center; margin-top: 8px; font-size: 8px; color: #9c9489; }
+.solar-history-options label { display: flex; align-items: center; gap: 4px; }
+.solar-history-options input { accent-color: #ff5a00; width: 11px; height: 11px; }
+.solar-history-options > span { margin-left: auto; }
+.solar-cache-info { border: 1px solid #d7e5db; background: #eff5ed; padding: 10px; border-radius: 6px; margin-bottom: 14px; }
+.solar-cache-info b { font-size: 8px; letter-spacing: 1px; color: #7b927e; font-weight: 650; }
+.solar-cache-info p { font-size: 9px; color: #849285; line-height: 1.65; margin: 7px 0 0; }
+@media (max-width: 1150px) { .solar-date-bar { gap: 9px; } .solar-stage-footer { font-size: 8px; } }
+@media (max-width: 700px) { .solar-date-bar form { flex-wrap: wrap; gap: 7px; } .solar-date-bar label { display: none; } .solar-date-bar > div { flex-wrap: wrap; } .solar-stage-footer { align-items: start; flex-direction: column; gap: 5px; } .solar-app .science-stage { height: 540px; } }
+@media (prefers-reduced-motion: reduce) { .solar-spinner { animation: none; } }
+@media (max-width: 700px) { .solar-three-heading { left: 16px; } .solar-three-heading p { font-size: 9px; } .solar-three-caption { bottom: 14px; left: 16px; font-size: 8px; } .solar-camera-tools { bottom: 60px; } .solar-history-options > span { font-size: 7px; } .solar-history-transport { gap: 7px; } .solar-app .science-stage { height: 620px; } }

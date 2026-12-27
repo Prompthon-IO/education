@@ -21,6 +21,8 @@ import {
   Play,
   Plus,
   RotateCcw,
+  Rocket,
+  Sun,
   Download,
   SkipBack,
   SkipForward,
@@ -66,18 +68,8 @@ import { ScrollArea } from "@/components/ui/scroll-area";
 import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Slider } from "@/components/ui/slider";
 import {
-  Sidebar,
-  SidebarContent,
-  SidebarGroup,
-  SidebarGroupContent,
-  SidebarGroupLabel,
-  SidebarHeader,
   SidebarInset,
-  SidebarMenu,
-  SidebarMenuButton,
-  SidebarMenuItem,
   SidebarProvider,
-  SidebarSeparator,
   SidebarTrigger
 } from "@/components/ui/sidebar";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
@@ -102,8 +94,6 @@ import {
   resolveGestureConsensus,
   type HandGesture
 } from "./gesture";
-import prompthonLogo from "./assets/prompthon-community-light.png";
-import prompthonSquareDarkLogo from "./assets/prompthon-square-dark.png";
 import collisionLabConfigJson from "./data/applications/collision-lab.json";
 import type { HandLandmarker, NormalizedLandmark } from "@mediapipe/tasks-vision";
 import { type ChangeEvent, type CSSProperties, type FormEvent, type KeyboardEvent as ReactKeyboardEvent, type PointerEvent as ReactPointerEvent, type ReactNode, useEffect, useMemo, useRef, useState } from "react";
@@ -112,6 +102,11 @@ import { ChemistryLab } from "./ChemistryLab";
 import { MeteorLab } from "./MeteorLab";
 import { TelescopeLab } from "./TelescopeLab";
 import { FreeFallLab } from "./FreeFallLab";
+import { LaunchLab } from "./LaunchLab";
+import { SolarSystemLab } from "./SolarSystemLab";
+import { Arena } from "./Arena";
+import { ProfileContext } from "./ProfileSwitch";
+import { LearningSidebar } from "./LearningSidebar";
 
 type Mode = "1d" | "2d" | "challenge";
 
@@ -181,7 +176,7 @@ type ApplicationConfig = {
   objects: ApplicationConfigObject[];
 };
 
-type ApplicationId = "chemistry-lab" | "collision-lab" | "meteor-lab" | "telescope-lab" | "free-fall-lab" | "word-snake" | ArcadeGameId | "settings";
+type ApplicationId = "chemistry-lab" | "collision-lab" | "meteor-lab" | "launch-lab" | "solar-system-lab" | "telescope-lab" | "free-fall-lab" | "word-snake" | ArcadeGameId | "settings";
 
 type NavigationApplication = {
   id: ApplicationId;
@@ -294,6 +289,8 @@ const APPLICATION_CONFIGS: NavigationApplication[] = [
   { id: "chemistry-lab", name: "Chemistry Lab" },
   { id: APPLICATION_CONFIG.id as ApplicationId, name: APPLICATION_CONFIG.name },
   { id: "meteor-lab", name: "Meteor Lab" },
+  { id: "launch-lab", name: "Launch Lab" },
+  { id: "solar-system-lab", name: "Solar System Lab" },
   { id: "telescope-lab", name: "Telescope Lab" },
   { id: "free-fall-lab", name: "Free Fall Lab" },
   { id: WORD_SNAKE_CONFIG.id, name: WORD_SNAKE_CONFIG.name },
@@ -419,6 +416,30 @@ const INITIAL_CHALLENGE_STATE = createChallengeState(INITIAL_CHALLENGE_BOUNDS, I
 const INITIAL_SNAPSHOT = createSnapshot(INITIAL_SIM_OBJECTS, 0);
 
 export function App() {
+  const [profile, setProfile] = useState(() => {
+    try {
+      const requested = new URLSearchParams(location.search).get("profile");
+      if (requested === "Arena" || requested === "Stella") return requested;
+      return localStorage.getItem("education-profile") === "Arena" ? "Arena" : "Stella";
+    }
+    catch { return "Stella"; }
+  });
+  function switchProfile() {
+    const next = profile === "Stella" ? "Arena" : "Stella";
+    setProfile(next);
+    const url = new URL(location.href);
+    if (url.searchParams.has("profile")) {
+      url.searchParams.set("profile", next);
+      history.replaceState(null, "", url);
+    }
+    try { localStorage.setItem("education-profile", next); } catch { /* Storage is optional. */ }
+  }
+  return <ProfileContext.Provider value={{ profile, switchProfile }}>
+    {profile === "Arena" ? <Arena /> : <StellaApp />}
+  </ProfileContext.Provider>;
+}
+
+function StellaApp() {
   const [activeApplicationId, setActiveApplicationId] = useState<ApplicationId>(() => loadActiveApplicationId());
   const [playerProfile, setPlayerProfile] = useState<PlayerProfile>(DEFAULT_PLAYER_PROFILE);
   const liveAvatarAsset = useLiveSpriteSheetAsset();
@@ -432,13 +453,13 @@ export function App() {
     return <TooltipProvider><SidebarProvider className="h-dvh min-h-0 overflow-hidden bg-background text-foreground"><PrimarySidebar applications={APPLICATION_CONFIGS} activeApplicationId={activeApplicationId} onSelectApplication={setActiveApplicationId}/><SidebarInset className="h-dvh min-h-0 overflow-hidden"><ChemistryLab/></SidebarInset></SidebarProvider></TooltipProvider>;
   }
 
-  if (activeApplicationId === "meteor-lab" || activeApplicationId === "telescope-lab" || activeApplicationId === "free-fall-lab") {
+  if (activeApplicationId === "meteor-lab" || activeApplicationId === "telescope-lab" || activeApplicationId === "free-fall-lab" || activeApplicationId === "launch-lab" || activeApplicationId === "solar-system-lab") {
     return (
       <TooltipProvider>
         <SidebarProvider className="h-dvh min-h-0 overflow-hidden bg-background text-foreground">
           <PrimarySidebar applications={APPLICATION_CONFIGS} activeApplicationId={activeApplicationId} onSelectApplication={setActiveApplicationId} />
           <SidebarInset className="h-dvh min-h-0 overflow-hidden">
-            {activeApplicationId === "meteor-lab" ? <MeteorLab /> : activeApplicationId === "free-fall-lab" ? <FreeFallLab /> : <TelescopeLab />}
+            {activeApplicationId === "meteor-lab" ? <MeteorLab /> : activeApplicationId === "launch-lab" ? <LaunchLab /> : activeApplicationId === "solar-system-lab" ? <SolarSystemLab /> : activeApplicationId === "free-fall-lab" ? <FreeFallLab /> : <TelescopeLab />}
           </SidebarInset>
         </SidebarProvider>
       </TooltipProvider>
@@ -3366,64 +3387,12 @@ function PrimarySidebar({
   activeApplicationId: ApplicationId;
   onSelectApplication: (applicationId: ApplicationId) => void;
 }) {
-  return (
-    <Sidebar collapsible="icon" variant="sidebar" aria-label="Primary applications">
-      <SidebarHeader className="h-14 justify-center border-b p-0">
-        <div className="flex h-full w-full items-center overflow-hidden pl-3 pr-0 group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:p-0">
-          <img
-            className="h-full w-auto max-w-none origin-left scale-[1.18] object-contain object-left group-data-[collapsible=icon]:hidden"
-            src={prompthonLogo}
-            alt="Prompthon Community"
-          />
-          <img
-            className="hidden size-11 rounded-lg object-contain group-data-[collapsible=icon]:block"
-            src={prompthonSquareDarkLogo}
-            alt="Prompthon"
-          />
-        </div>
-      </SidebarHeader>
-      <SidebarSeparator />
-      <SidebarContent>
-        <SidebarGroup className="min-h-0 flex-1">
-          <SidebarGroupLabel>Applications</SidebarGroupLabel>
-          <SidebarGroupContent>
-            <SidebarMenu>
-              {applications.map((application) => (
-                <SidebarMenuItem key={application.id}>
-                  <SidebarMenuButton
-                    isActive={application.id === activeApplicationId}
-                    tooltip={application.name}
-                    aria-label={`Open ${application.name}`}
-                    onClick={() => onSelectApplication(application.id)}
-                  >
-                    {application.id === "meteor-lab" ? <Orbit /> : application.id === "telescope-lab" ? <Telescope /> : application.id === "free-fall-lab" ? <ArrowDown /> : (application.id === "collision-lab" || application.id === "chemistry-lab") ? <FlaskConical /> : <Gamepad2 />}
-                    <span>{application.name}</span>
-                  </SidebarMenuButton>
-                </SidebarMenuItem>
-              ))}
-            </SidebarMenu>
-          </SidebarGroupContent>
-        </SidebarGroup>
-        <SidebarGroup className="mt-auto border-t border-sidebar-border pt-2">
-          <SidebarGroupContent>
-            <SidebarMenu>
-              <SidebarMenuItem>
-                <SidebarMenuButton
-                  isActive={activeApplicationId === SETTINGS_CONFIG.id}
-                  tooltip={SETTINGS_CONFIG.name}
-                  aria-label={`Open ${SETTINGS_CONFIG.name}`}
-                  onClick={() => onSelectApplication(SETTINGS_CONFIG.id)}
-                >
-                  <Settings />
-                  <span>{SETTINGS_CONFIG.name}</span>
-                </SidebarMenuButton>
-              </SidebarMenuItem>
-            </SidebarMenu>
-          </SidebarGroupContent>
-        </SidebarGroup>
-      </SidebarContent>
-    </Sidebar>
-  );
+  return <LearningSidebar
+    applications={applications.map(application => ({ ...application, icon: application.id === "meteor-lab" ? <Orbit /> : application.id === "launch-lab" ? <Rocket /> : application.id === "solar-system-lab" ? <Sun /> : application.id === "telescope-lab" ? <Telescope /> : application.id === "free-fall-lab" ? <ArrowDown /> : (application.id === "collision-lab" || application.id === "chemistry-lab") ? <FlaskConical /> : <Gamepad2 /> }))}
+    activeId={activeApplicationId}
+    onSelect={onSelectApplication}
+    onSettings={() => onSelectApplication(SETTINGS_CONFIG.id)}
+  />;
 }
 
 function getSnakeAvatarExpression(status: SnakeStatus, targetHit: boolean): AvatarExpression {

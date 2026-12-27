@@ -10,3 +10,9 @@ tmp/
 output/
 __pycache__/
 *.pyc
+.cache/solar-system/
+
+# Local presentation, workspace and generated QA artifacts
+.tmp_maplehub_deck/
+.twin/
+outputs/
